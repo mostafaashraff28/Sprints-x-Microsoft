@@ -1,0 +1,19 @@
+Ngrok quick steps (optional):
+
+1) Install ngrok and sign in:
+   - Download from https://ngrok.com/download
+   - Run: ngrok config add-authtoken <YOUR_TOKEN>
+
+2) Start the Streamlit app locally:
+   streamlit run ui/app.py
+
+3) In a second terminal, expose Streamlit (default port 8501):
+   ngrok http 8501
+
+4) Share the forwarding URL printed by ngrok (e.g., https://xxxx-xx-xx-xx.ngrok-free.app)
+
+Tips:
+- To set a custom subdomain (paid): ngrok http --region=eu --hostname=my-heartapp.ngrok.dev 8501
+- To keep ngrok running in the background (Linux/macOS): nohup ngrok http 8501 &
+- If you change the Streamlit port: streamlit run ui/app.py --server.port 8080  (then run: ngrok http 8080)
+- Security: Don’t expose environments with secrets or write access unless you trust viewers.
